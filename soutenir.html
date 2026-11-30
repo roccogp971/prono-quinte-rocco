@@ -17,6 +17,107 @@
 <meta property="og:description" content="Un site gratuit et sans publicité : comment le soutenir, et ce qu&#x27;un don ne change pas.">
 <meta property="og:url" content="https://prono-quinte-rocco.fr/soutenir.html">
 <meta name="twitter:card" content="summary">
+<style>
+/* v29.32 — page « Soutenir » : bande noir et or, compteurs à rouleaux, cartes */
+.sv { display: grid; gap: 26px; padding-block: 22px 36px; }
+.sv [hidden] { display: none !important; }
+.sv .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+  clip-path: inset(50%); white-space: nowrap; }
+.sv-bande { --o: #d9ab2f; --o-clair: #f1cf6b; --t: #f3ecd8; --t2: #bdb291; --l: #3a321c;
+  color: var(--t); border-radius: 18px; padding: 24px; border: 1px solid #4a3d17;
+  background: radial-gradient(120% 80% at 85% 0%, #2a220d 0%, #0f0e0b 55%), #0f0e0b;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25); display: grid; gap: 20px; overflow: hidden; }
+.sv-pouls { display: block; width: 100%; height: 30px; }
+.sv-sur { margin: 0; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--t2);
+  text-wrap: balance; }
+.sv-sur::before { content: ""; display: inline-block; width: 22px; height: 1px; background: var(--t2);
+  vertical-align: middle; margin-right: 10px; }
+.sv-bande h1 { margin: 6px 0 8px; font-size: clamp(1.7rem, 5.2vw, 2.7rem); line-height: 1.12; letter-spacing: -.01em; }
+.sv-bande h1 em { font-style: normal; color: var(--o-clair); position: relative; white-space: nowrap; }
+.sv-bande h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px;
+  border-radius: 2px; background: linear-gradient(90deg, var(--o), var(--o-clair)); }
+.sv-intro { margin: 0; max-width: 62ch; color: var(--t2); }
+.sv-chiffres { display: grid; gap: 7px; }
+.sv-groupe { margin: 0; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--t2); }
+.sv-compteurs { display: flex; flex-wrap: wrap; gap: 1px; background: var(--l); border: 1px solid var(--l);
+  border-radius: 12px; overflow: hidden; }
+.sv-cpt { flex: 1 1 0; min-width: 0; padding: 12px 14px 10px; background: #0c0b08;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 2px; }
+.sv-cpt small { display: block; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--t2); line-height: 1.3; }
+.sv-cpt b { display: block; font-family: var(--titre); font-size: clamp(1.45rem, 4.4vw, 2.5rem); line-height: 1.15;
+  color: var(--t); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sv-cpt b.long { font-size: clamp(1.15rem, 3.6vw, 2.1rem); }
+.sv-visites .sv-cpt b { color: var(--o-clair); }
+.sv-note { margin: 0; font-size: .74rem; color: var(--t2); }
+.odo { display: inline-flex; overflow: hidden; height: 1.15em; vertical-align: top; }
+.odo .r { display: inline-flex; flex-direction: column; transition: transform 1.4s cubic-bezier(.2, .8, .2, 1); }
+.odo .r span, .odo .esp { height: 1.15em; line-height: 1.15em; }
+.odo .esp { width: .28em; }
+@media (prefers-reduced-motion: reduce) { .odo .r { transition: none; } }
+.sv-carte { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; }
+.sv-recit { border: 1px solid var(--l); border-radius: 14px; padding: 18px 18px 16px; background: rgba(255, 255, 255, .02); }
+.sv-recit h2 { margin: 0; font-size: 1.15rem; display: flex; justify-content: space-between;
+  gap: 4px 10px; flex-wrap: wrap; align-items: baseline; }
+.sv-recit h2 small { font: .7rem/1.2 var(--texte); letter-spacing: .12em; text-transform: uppercase; color: var(--t2); }
+.sv-grand { display: flex; align-items: baseline; gap: 4px 12px; margin: 10px 0 4px; flex-wrap: wrap; }
+.sv-grand b { font-family: var(--titre); font-size: clamp(3rem, 9vw, 4.4rem); line-height: 1; color: var(--o-clair);
+  white-space: nowrap; }
+.sv-grand span { color: var(--t2); }
+.sv-recit p { margin: 10px 0 0; line-height: 1.6; }
+.sv-recit p strong { color: #fff; }
+.sv-boite { border: 1.5px solid var(--o); border-radius: 14px; padding: 16px; display: grid; gap: 12px; align-content: start;
+  background: linear-gradient(180deg, #241d0b, #15120a); }
+.sv-boite h3 { margin: 0; font: 600 .72rem/1.3 var(--texte); letter-spacing: .14em; text-transform: uppercase; color: var(--t2); }
+.sv-btn { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 14px 18px; border-radius: 999px;
+  background: linear-gradient(180deg, var(--o-clair), var(--o)); color: #1b1404; font-weight: 800;
+  font-size: 1.05rem; text-decoration: none; text-align: center; box-shadow: 0 6px 18px rgba(217, 171, 47, .28); }
+.sv-btn:hover, .sv-btn:focus-visible { filter: brightness(1.06); }
+.sv-garanties { list-style: none; margin: 0; padding: 10px 0 0; border-top: 1px solid var(--l); display: grid; gap: 7px;
+  font-size: .88rem; color: var(--t2); }
+.sv-garanties li { display: grid; grid-template-columns: 1.5rem 1fr; }
+.sv-merci { margin: 0; padding-top: 10px; border-top: 1px solid var(--l); font-size: .86rem; color: var(--t2); }
+.sv-bloc { border: 1px solid var(--trait); border-radius: 16px; background: var(--carte); padding: 18px; display: grid; gap: 12px; }
+.sv-bloc > h2 { margin: 0; font-size: 1.25rem; }
+.sv-bloc > p.sous { margin: -6px 0 2px; color: var(--doux); font-size: .92rem; }
+.sv-cartes { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 12px; }
+.sv-c { border: 1px solid var(--trait); border-radius: 12px; padding: 14px; display: grid; gap: 6px; align-content: start;
+  background: var(--fond); }
+.sv-ico { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: var(--soie-clair);
+  font-size: 1.05rem; }
+.sv-c small { color: var(--doux); font-size: .87rem; line-height: 1.45; }
+.sv-c a.lien { margin-top: 4px; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700;
+  color: var(--piste); text-decoration: none; }
+.sv-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.sv-liste { list-style: none; margin: 0; padding: 0; display: grid; }
+.sv-liste li { display: grid; grid-template-columns: 32px 1fr; gap: 2px 12px; padding: 11px 0; border-top: 1px solid var(--trait); }
+.sv-liste li:first-child { border-top: 0; }
+.sv-liste .sv-ico { grid-row: span 2; background: var(--piste-clair); }
+.sv-liste small { color: var(--doux); font-size: .87rem; }
+.sv-liste a { color: inherit; }
+.sv-faq details { border-top: 1px solid var(--trait); padding: 11px 0; }
+.sv-faq details:first-of-type { border-top: 0; }
+.sv-faq summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+.sv-faq summary::-webkit-details-marker { display: none; }
+.sv-faq summary::after { content: "+"; flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--doux);
+  display: grid; place-items: center; font-weight: 700; color: var(--doux); line-height: 1; }
+.sv-faq details[open] summary::after { content: "\2212"; }
+.sv-faq details p { margin: 8px 0 0; color: var(--doux); font-size: .93rem; }
+.sv-transp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 22px; margin: 0; padding: 0; list-style: none; }
+.sv-transp li { display: grid; grid-template-columns: 1.3rem 1fr; font-size: .92rem; line-height: 1.45; }
+.sv-transp li::before { content: "\2713"; color: var(--piste); font-weight: 800; }
+@media (max-width: 860px) {
+  .sv-carte, .sv-deux { grid-template-columns: 1fr; }
+  .sv-boite { order: -1; }
+  .sv-cartes, .sv-transp { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .sv-bande { padding: 20px 14px 16px; border-radius: 14px; }
+  .sv-cpt { padding: 10px 9px 8px; }
+  .sv-cpt small { font-size: .6rem; letter-spacing: .08em; }
+  .sv-visites .sv-cpt { flex-basis: calc(50% - 1px); }
+}
+</style>
 </head>
 <body>
 <div class="page">
@@ -26,27 +127,105 @@
 </header>
 <div class="jeux" role="navigation" aria-label="Choix du jeu"><a class="jeu jeu-quinte" href="index.html">Quinté+</a><a class="jeu jeu-sp5" href="superpick5.html">e-Super Pick5<small>entre 17 h et 19 h</small></a></div>
 <main>
-<section class="texte">
-  <p class="surtitre">Soutenir le site</p>
-  <h1>Un site gratuit, sans publicité</h1>
-  <p class="chapo">Prono Quinté Rocco est un projet personnel : chaque matin, mon pronostic du
-  Quinté+ publié avant le départ, puis comparé à l'arrivée officielle, sans rien
-  cacher des mauvais jours.</p>
-  <p>Si ce travail vous plaît, vous pouvez le soutenir par un don. Il aide à payer
-  ce que coûte le projet : l'intelligence artificielle qui m'aide à analyser les
-  courses, l'hébergement, le nom de domaine.</p>
-  <p><a class="bouton-don" href="https://fr.tipeee.com/prono-quinte-rocco" target="_blank" rel="noopener">💛 Faire un don sur Tipeee</a></p>
-  <h2>À savoir avant de donner</h2>
-  <ul>
-    <li>Un don est <strong>entièrement facultatif</strong> : le site reste gratuit et
-    identique pour tout le monde.</li>
-    <li>Il ne donne accès à <strong>aucun pronostic supplémentaire</strong> ou « privé ».</li>
-    <li>Il ne rend pas les pronostics plus fiables : ils ne garantissent <strong>aucun gain</strong>.</li>
-    <li>Ne donnez jamais l'argent destiné à vos paris, ni une somme que vous ne
-    pouvez pas vous permettre de dépenser.</li>
-    <li>Le paiement se fait sur Tipeee : ce site ne voit et ne garde aucune donnée bancaire.</li>
-    <li>Réservé aux personnes majeures.</li>
-  </ul>
+<section class="sv">
+  <div class="sv-bande">
+    <svg class="sv-pouls" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points="0,21 140,21 150,6 160,27 170,21 350,21 360,4 370,27 380,21 600,21"
+        fill="none" stroke="#d9ab2f" stroke-width="1.6" stroke-linejoin="round" opacity=".65"/>
+    </svg>
+    <div>
+      <p class="sv-sur">Projet personnel · gratuit · sans publicité</p>
+      <h1>Publié avant le départ, <em>jugé à l'arrivée</em></h1>
+      <p class="sv-intro">Chaque jour, mon prono du Quinté+ et du Super Pick 5, publié avant la course puis comparé à
+      l'arrivée officielle. Je le fais sur mon temps libre, et les frais sont payés de ma poche.</p>
+    </div>
+    <div class="sv-chiffres" id="sv-projet">
+      <p class="sv-groupe">Le projet en chiffres</p>
+      <div class="sv-compteurs"><div class="sv-cpt"><small>Jours de suivi</small><b data-n="84"><span class="odo" aria-hidden="true">84</span><span class="vh">84</span></b></div><div class="sv-cpt"><small>Quintés+ suivis</small><b data-n="83"><span class="odo" aria-hidden="true">83</span><span class="vh">83</span></b></div><div class="sv-cpt"><small>Super Pick 5 suivis</small><b data-n="24"><span class="odo" aria-hidden="true">24</span><span class="vh">24</span></b></div></div>
+    </div>
+    <div class="sv-chiffres" id="sv-visites" data-gc="prono-quinte-rocco" hidden>
+      <p class="sv-groupe">Visites du site</p>
+      <div class="sv-compteurs sv-visites"><div class="sv-cpt" data-v="auj" hidden><small>Aujourd'hui</small><b><span class="odo" aria-hidden="true"></span><span class="vh"></span></b></div><div class="sv-cpt" data-v="hier" hidden><small>Hier</small><b><span class="odo" aria-hidden="true"></span><span class="vh"></span></b></div><div class="sv-cpt" data-v="semaine" hidden><small>7 derniers jours</small><b><span class="odo" aria-hidden="true"></span><span class="vh"></span></b></div><div class="sv-cpt" data-v="total" hidden><small>Depuis l'ouverture</small><b><span class="odo" aria-hidden="true"></span><span class="vh"></span></b></div></div>
+      <p class="sv-note">Comptées par GoatCounter, sans cookie ; mises à jour toutes les 4 h environ.</p>
+    </div>
+    <div class="sv-carte">
+      <div class="sv-recit">
+        <h2>Aidez-moi à faire vivre le site <small>au 30 novembre 2026</small></h2>
+        <div class="sv-grand"><b>100 %</b><span>des résultats publiés, même les mauvais jours</span></div>
+        <p>Derrière ce site, il n'y a pas d'entreprise : un passionné de turf, un logiciel que j'ai
+        conçu et une méthode que j'applique avec l'aide d'une intelligence artificielle. Un prono
+        n'est mis en ligne <strong>qu'avant le départ</strong>, puis n'est plus jamais modifié ;
+        l'arrivée officielle le juge ensuite, devant tout le monde.</p>
+        <p>Même un euro m'aide à continuer. Et <strong>rien ne change pour vous</strong> : pas de
+        version payante, aucun prono réservé, pas de publicité.</p>
+      </div>
+      <div class="sv-boite">
+        <h3>Soutenir le projet</h3>
+        <a class="sv-btn" href="https://fr.tipeee.com/prono-quinte-rocco" target="_blank" rel="noopener">💛 Soutenir sur Tipeee</a>
+        <ul class="sv-garanties">
+          <li><span aria-hidden="true">🔁</span><span>Une fois ou chaque mois, au choix</span></li>
+          <li><span aria-hidden="true">✋</span><span>Arrêtable à tout moment</span></li>
+          <li><span aria-hidden="true">🔒</span><span>Paiement sur Tipeee</span></li>
+        </ul>
+        <p class="sv-merci">Un grand merci 💛 à celles et ceux qui donnent, partagent ou passent
+        simplement lire mes pronos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sv-bloc">
+    <h2>Ce que votre soutien fait vivre</h2>
+    <p class="sous">Le site n'est qu'une partie du projet : un prono, une vidéo et un bilan, chaque jour.</p>
+    <div class="sv-cartes" style="--n: 3">
+      <div class="sv-c"><span class="sv-ico" aria-hidden="true">🏇</span><b>Le prono du jour</b><small>Quinté+ et Super Pick 5, publiés avant le départ, avec mon top 8 et la lisibilité de la course.</small><a class="lien" href="index.html">Voir le prono du jour →</a></div>
+      <div class="sv-c"><span class="sv-ico" aria-hidden="true">▶️</span><b>La vidéo courte</b><small>Mon prono expliqué en moins de deux minutes, chaque jour sur YouTube.</small><a class="lien" href="https://www.youtube.com/@Prono-Quinte-Rocco" target="_blank" rel="noopener">Voir la chaîne ↗</a></div>
+      <div class="sv-c"><span class="sv-ico" aria-hidden="true">📊</span><b>Les résultats et les stats</b><small>Chaque course comparée à l'arrivée officielle, gains et pertes compris, depuis le premier jour.</small><a class="lien" href="stats.html">Voir les stats →</a></div>
+    </div>
+  </div>
+
+  <div class="sv-bloc">
+    <h2>À quoi servent les frais</h2>
+    <p class="sous">Le site et les vidéos utilisent des outils gratuits dès que c'est possible. Voici ce qui
+    se paie vraiment.</p>
+    <div class="sv-cartes" style="--n: 3">
+      <div class="sv-c"><span class="sv-ico" aria-hidden="true">🤖</span><b>L'IA d'analyse</b><small>Chaque prono préparé selon ma méthode, avec une intelligence artificielle payante : c'est le plus gros poste.</small></div>
+      <div class="sv-c"><span class="sv-ico" aria-hidden="true">🌐</span><b>Le nom de domaine</b><small>prono-quinte-rocco.fr, renouvelé chaque année.</small></div>
+      <div class="sv-c"><span class="sv-ico" aria-hidden="true">⏱️</span><b>Mon temps</b><small>Analyser, publier avant le départ, monter la vidéo, publier les résultats : chaque jour.</small></div>
+    </div>
+  </div>
+
+  <div class="sv-deux">
+    <div class="sv-bloc">
+      <h2>Aider sans donner un centime</h2>
+      <p class="sous">Ces gestes-là comptent autant qu'un don.</p>
+      <ul class="sv-liste">
+        <li><span class="sv-ico" aria-hidden="true">▶️</span><a href="https://www.youtube.com/@Prono-Quinte-Rocco" target="_blank" rel="noopener"><b>S'abonner à la chaîne YouTube</b></a><small>C'est ce qui aide le plus la chaîne à être vue.</small></li>
+        <li><span class="sv-ico" aria-hidden="true">💬</span><b>Donner votre prono en commentaire</b><small>Sous la vidéo du jour, avant le départ.</small></li>
+        <li><span class="sv-ico" aria-hidden="true">🔗</span><a id="sv-partage" href="https://wa.me/?text=Prono%20Quint%C3%A9%20Rocco%2C%20pronos%20gratuits%20du%20Quint%C3%A9%2B%20et%20du%20Super%20Pick%205%20%3A%20https%3A%2F%2Fprono-quinte-rocco.fr%2F" target="_blank" rel="noopener" data-titre="Prono Quinté Rocco" data-texte="Prono Quinté Rocco, pronos gratuits du Quinté+ et du Super Pick 5" data-url="https://prono-quinte-rocco.fr/"><b>Partager le site</b></a><small>À un ami turfiste, sur WhatsApp ou ailleurs.</small></li>
+      </ul>
+    </div>
+    <div class="sv-bloc sv-faq">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Où va l'argent ?</summary><p>D'abord aux frais du projet : l'intelligence artificielle d'analyse et le nom de domaine. Le reste m'aide à y consacrer du temps. Tipeee garde une commission (environ 8 %), plus les frais de paiement.</p></details>
+      <details><summary>Un soutien donne-t-il des pronos en plus ?</summary><p>Non, jamais : le site est le même pour tout le monde, et un don n'ouvre droit à aucun prono, conseil ou contenu réservé.</p></details>
+      <details><summary>Puis-je arrêter un soutien mensuel ?</summary><p>Oui, à tout moment, depuis votre compte Tipeee.</p></details>
+      <details><summary>Y a-t-il un reçu fiscal ?</summary><p>Non : je suis un particulier, pas une association. Un soutien ne donne droit à aucune réduction d'impôt.</p></details>
+    </div>
+  </div>
+
+  <div class="sv-bloc">
+    <h2 id="a-savoir">À savoir avant de donner</h2>
+    <ul class="sv-transp">
+      <li><span>Un don est <strong>entièrement facultatif</strong> : le site reste gratuit et identique pour
+      tout le monde.</span></li>
+      <li><span>Il ne donne accès à <strong>aucun pronostic supplémentaire</strong> ou « privé ».</span></li>
+      <li><span>Il ne rend pas les pronostics plus fiables : ils ne garantissent <strong>aucun gain</strong>.</span></li>
+      <li><span>Ne donnez jamais l'argent destiné à vos paris, ni une somme que vous ne pouvez pas vous
+      permettre de dépenser.</span></li>
+      <li><span>Le paiement se fait sur Tipeee : ce site ne voit et ne garde aucune donnée bancaire.</span></li>
+      <li><span>Réservé aux personnes majeures. Site indépendant, sans lien avec le PMU.</span></li>
+    </ul>
+  </div>
 </section>
 </main>
 <footer class="pied">
@@ -77,6 +256,84 @@
       el.hidden = false;
     })
     .catch(function () {});
+})();
+</script>
+<script>
+// v29.32 — page « Soutenir » : compteurs à rouleaux et visites du site (GoatCounter)
+(function () {
+  "use strict";
+  var reduit = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function joli(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function rouler(b, n) {
+    if (!b) return;
+    var vis = b.querySelector(".odo"), vh = b.querySelector(".vh");
+    if (vh) vh.textContent = joli(n);
+    if (!vis) return;
+    if (String(n).length >= 6) b.className = "long";   // 100 000 et plus : un peu plus petit
+    if (reduit) { vis.textContent = joli(n); return; }
+    var t = String(n), html = "", fin = [];
+    for (var i = 0; i < t.length; i++) {
+      if (i > 0 && (t.length - i) % 3 === 0) html += '<span class="esp"></span>';
+      var col = "";
+      for (var d = 0; d <= 9; d++) col += "<span>" + d + "</span>";
+      html += '<span class="r">' + col + "</span>";
+      fin.push(+t.charAt(i));
+    }
+    vis.innerHTML = html;
+    var rs = vis.querySelectorAll(".r");
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      for (var k = 0; k < rs.length; k++) rs[k].style.transform = "translateY(-" + (fin[k] * 1.15) + "em)";
+    }); });
+  }
+  var bs = document.querySelectorAll("#sv-projet [data-n]");
+  for (var i = 0; i < bs.length; i++) rouler(bs[i], parseInt(bs[i].getAttribute("data-n"), 10) || 0);
+  // Visites : GoatCounter compte par jour en heure universelle (00 h = 1 h à
+  // Paris en hiver) et ne met chaque chiffre à jour que toutes les 4 h environ.
+  var box = document.getElementById("sv-visites");
+  var gc = box ? box.getAttribute("data-gc") : "";
+  if (gc && /^[a-z0-9-]+$/.test(gc) && window.fetch && window.Promise) {
+    var now = new Date();
+    var ju = function (dec) {
+      return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + dec))
+        .toISOString().slice(0, 10);
+    };
+    var url = "https://" + gc + ".goatcounter.com/counter/TOTAL.json";
+    var dem = [["auj", "?start=" + ju(0)], ["hier", "?start=" + ju(-1) + "&end=" + ju(0)],
+               ["semaine", "?start=week"], ["total", ""]];
+    Promise.all(dem.map(function (x) {
+      var lu = fetch(url + x[1], { cache: "no-cache" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var v = d ? (d.count != null ? d.count : d.count_unique) : null;
+          var n = parseInt(String(v == null ? "" : v).replace(/[^0-9]/g, ""), 10);
+          return isNaN(n) ? null : n;
+        })
+        .catch(function () { return null; });
+      var delai = new Promise(function (ok) { setTimeout(function () { ok(null); }, 8000); });
+      return Promise.race([lu, delai]);
+    })).then(function (ns) {
+      var vu = false;
+      ns.forEach(function (n, k) {
+        var c = box.querySelector('[data-v="' + dem[k][0] + '"]');
+        if (c && n !== null) { c.hidden = false; vu = true; }
+      });
+      if (!vu) return;
+      box.hidden = false;
+      ns.forEach(function (n, k) {
+        var c = box.querySelector('[data-v="' + dem[k][0] + '"]');
+        if (c && n !== null) rouler(c.querySelector("b"), n);
+      });
+    });
+  }
+  // « Partager le site » : le menu de partage du téléphone, s'il existe
+  var pa = document.getElementById("sv-partage");
+  if (pa && navigator.share) {
+    pa.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      navigator.share({ title: pa.getAttribute("data-titre"), text: pa.getAttribute("data-texte"),
+                        url: pa.getAttribute("data-url") }).catch(function () {});
+    });
+  }
 })();
 </script>
 </body>
