@@ -642,6 +642,13 @@ details.tous .stat-boite { margin-top: 8px; }
 }
 
 /* v29.34 — le défi des pronos (classes defi-…, leçon 4 : aucun nom déjà pris) */
+/* v29.35 — l'onglet « 🏆 Défi » du menu : noir et or, comme le bouton de l'accueil ; marges
+   négatives comme « Stats » (v29.27) : le menu ne prend pas plus de place */
+.entete nav a.onglet-defi { align-self: center; padding: 2px 10px; margin-inline: -6px; border-radius: 999px;
+  background: #16130b; color: #f2c14e; font-weight: 700; white-space: nowrap; box-shadow: inset 0 0 0 1.5px #f2c14e; }
+.entete nav a.onglet-defi:hover { background: #2a2418; }
+.entete nav a.onglet-defi[aria-current="page"] { color: #f2c14e;
+  box-shadow: inset 0 0 0 1.5px #f2c14e, 0 0 0 2px var(--fond), 0 0 0 4px #f2c14e; }
 .defi { display: grid; gap: 26px; }
 .defi-actions { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 4px 0 0; }
 .defi-actions .meta { margin: 0; }
